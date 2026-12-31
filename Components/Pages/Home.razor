@@ -1,5 +1,52 @@
 ﻿@page "/"
 
-<h1>Hello, Unika !</h1>
+<PageTitle>Dashboard</PageTitle>
 
-Welcome to my Student MANAGEMENT App.
+<div class="page-container">
+
+    <div class="hero-card">
+        <h1>Student Grade Management System</h1>
+        <p>Manage student records, subjects, assessments and grades — all in one secure desktop application.</p>
+        <p class="hero-note">Developed with .NET MAUI Blazor Hybrid &amp; SQLite</p>
+    </div>
+
+    <h2 class="section-title">Modules</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">👨‍🎓</div>
+            <h3>Student Management</h3>
+            <p>Register students, view academic records, search by name or ID and manage programme details.</p>
+            <a class="btn-primary" href="students">Open</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Subject Management</h3>
+            <p>Create and organise subjects with subject code, semester and credit hours.</p>
+            <a class="btn-primary" href="subjects">Open</a>
+        </div>
+
+        <div class="feature-card coming-soon">
+            <div class="feature-icon">📝</div>
+            <h3>Marks &amp; Grades</h3>
+            <p>Record assessment marks and automatically calculate totals, grades and CGPA.</p>
+            <span class="badge">pending </span>
+        </div>
+
+        <div class="feature-card coming-soon">
+            <div class="feature-icon">📊</div>
+            <h3>Performance Dashboard</h3>
+            <p>View class averages, grade distribution, pass/fail statistics and analytics.</p>
+            <span class="badge">pending </span>
+        </div>
+
+    </div>
+
+    <div class="info-card">
+        <h3>About This System</h3>
+        <p>This application is designed for teachers to modernise the student assessment and grade management process. All student and academic information is stored locally in an SQLite database, ensuring privacy and full offline capability.</p>
+    </div>
+
+</div>
