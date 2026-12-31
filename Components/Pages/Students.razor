@@ -1,0 +1,119 @@
+@page "/students"
+
+<PageTitle>Student Management</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <h2>Student Management</h2>
+        <button class="btn-primary" @onclick="ShowAddForm">+ Add Student</button>
+    </div>
+
+    @if (showForm)
+    {
+        <div class="card form-card">
+            <h3>Register New Student</h3>
+            <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" @bind="newStudent.Id" placeholder="e.g., STU001" />
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" @bind="newStudent.Name" placeholder="e.g., Unika Adhikari" />
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" @bind="newStudent.Email" placeholder="e.g., unika@example.com" />
+            </div>
+            <div class="form-group">
+                <label>Programme</label>
+                <input type="text" @bind="newStudent.Programme" placeholder="e.g., BSc Computing" />
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" @onclick="SaveStudent">Save</button>
+                <button class="btn-secondary" @onclick="CancelForm">Cancel</button>
+            </div>
+        </div>
+    }
+
+    <div class="card table-card">
+        <div class="table-header">
+            <h3>Registered Students</h3>
+            <input type="text" @bind="searchText" placeholder="Search students..." class="search-box" />
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Programme</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in FilteredStudents)
+                {
+                    <tr>
+                        <td>@student.Id</td>
+                        <td>@student.Name</td>
+                        <td>@student.Email</td>
+                        <td>@student.Programme</td>
+                        <td>
+                            <button class="btn-danger" @onclick="() => DeleteStudent(student)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private bool showForm = false;
+    private string searchText = "";
+    private Student newStudent = new();
+
+    private List<Student> students = new()
+    {
+        new Student { Id = "STU001", Name = "Unika Adhikari", Email = "unika@londonmet.ac.uk", Programme = "BSc Computing" },
+        new Student { Id = "STU002", Name = "Aarav Sharma", Email = "aarav@londonmet.ac.uk", Programme = "BSc IT" }
+    };
+
+    private IEnumerable<Student> FilteredStudents =>
+        students.Where(s => s.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            s.Id.Contains(searchText, StringComparison.OrdinalIgnoreCase));
+
+    private void ShowAddForm()
+    {
+        newStudent = new Student();
+        showForm = true;
+    }
+
+    private void CancelForm()
+    {
+        showForm = false;
+    }
+
+    private void SaveStudent()
+    {
+        if (!string.IsNullOrWhiteSpace(newStudent.Id) && !string.IsNullOrWhiteSpace(newStudent.Name))
+        {
+            students.Add(newStudent);
+            showForm = false;
+        }
+    }
+
+    private void DeleteStudent(Student student)
+    {
+        students.Remove(student);
+    }
+
+    private class Student
+    {
+        public string Id { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Programme { get; set; } = "";
+    }
+}
