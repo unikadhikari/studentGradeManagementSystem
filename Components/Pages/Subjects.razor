@@ -1,0 +1,118 @@
+@page "/subjects"
+
+<PageTitle>Subject Management</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <h2>Subject Management</h2>
+        <button class="btn-primary" @onclick="ShowAddForm">+ Add Subject</button>
+    </div>
+
+    @if (showForm)
+    {
+        <div class="card form-card">
+            <h3>Add New Subject</h3>
+            <div class="form-group">
+                <label>Subject Code</label>
+                <input type="text" @bind="newSubject.Code" placeholder="e.g., CS101" />
+            </div>
+            <div class="form-group">
+                <label>Subject Name</label>
+                <input type="text" @bind="newSubject.Name" placeholder="e.g., Database Systems" />
+            </div>
+            <div class="form-group">
+                <label>Semester</label>
+                <input type="text" @bind="newSubject.Semester" placeholder="e.g., Semester 1" />
+            </div>
+            <div class="form-group">
+                <label>Credit Hours</label>
+                <input type="number" @bind="newSubject.Credits" />
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" @onclick="SaveSubject">Save</button>
+                <button class="btn-secondary" @onclick="CancelForm">Cancel</button>
+            </div>
+        </div>
+    }
+
+    <div class="card table-card">
+        <h3>Available Subjects</h3>
+        <input type="text" @bind="searchText" placeholder="Search subjects..." class="search-box" />
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject Name</th>
+                    <th>Semester</th>
+                    <th>Credits</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var subject in FilteredSubjects)
+                {
+                    <tr>
+                        <td>@subject.Code</td>
+                        <td>@subject.Name</td>
+                        <td>@subject.Semester</td>
+                        <td>@subject.Credits</td>
+                        <td>
+                            <button class="btn-danger" @onclick="() => DeleteSubject(subject)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private bool showForm = false;
+    private string searchText = "";
+    private Subject newSubject = new();
+
+    private List<Subject> subjects = new()
+    {
+        new Subject { Code = "CS101", Name = "Programming Fundamentals", Semester = "Semester 1", Credits = 15 },
+        new Subject { Code = "CS102", Name = "Database Systems", Semester = "Semester 1", Credits = 15 },
+        new Subject { Code = "CS201", Name = "Software Engineering", Semester = "Semester 2", Credits = 20 }
+    };
+
+    private IEnumerable<Subject> FilteredSubjects =>
+        subjects.Where(s => s.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            s.Code.Contains(searchText, StringComparison.OrdinalIgnoreCase));
+
+    private void ShowAddForm()
+    {
+        newSubject = new Subject();
+        showForm = true;
+    }
+
+    private void CancelForm()
+    {
+        showForm = false;
+    }
+
+    private void SaveSubject()
+    {
+        if (!string.IsNullOrWhiteSpace(newSubject.Code) && !string.IsNullOrWhiteSpace(newSubject.Name))
+        {
+            subjects.Add(newSubject);
+            showForm = false;
+        }
+    }
+
+    private void DeleteSubject(Subject subject)
+    {
+        subjects.Remove(subject);
+    }
+
+    private class Subject
+    {
+        public string Code { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Semester { get; set; } = "";
+        public int Credits { get; set; }
+    }
+}
